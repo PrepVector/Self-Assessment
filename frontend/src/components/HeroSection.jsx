@@ -1,10 +1,26 @@
 import { useState, useEffect, useRef } from 'react'
 
-const HEADLINE = 'Cognitive Career Assessment'
-const TYPING_SPEED = 80
-const DELETE_SPEED = 40
-const PAUSE_AFTER_TYPE = 2200
-const PAUSE_AFTER_DELETE = 500
+const HEADLINE = 'Data Science Career Assessment'
+const TYPING_SPEED = 75
+const DELETE_SPEED = 38
+const PAUSE_AFTER_TYPE = 2500
+const PAUSE_AFTER_DELETE = 600
+
+const TOPICS = [
+  'SQL',
+  'Python',
+  'Pandas',
+  'Data Visualization',
+  'Applied Statistics',
+  'Machine Learning',
+  'A/B Testing',
+]
+
+const NAVY   = '#253860'
+const ORANGE = '#E0662A'
+const MUTED  = '#6B7280'
+const DIM    = '#9AA0AC'
+const LINE   = '#ECECE5'
 
 export default function HeroSection({ onStartAssessment }) {
   const [displayText, setDisplayText] = useState('')
@@ -35,150 +51,214 @@ export default function HeroSection({ onStartAssessment }) {
     return () => clearTimeout(timeout)
   }, [phase, displayText])
 
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <section id="hero" className="min-h-screen bg-white flex flex-col">
+    <section id="hero" className="min-h-[calc(100vh-72px)] flex flex-col justify-between" style={{ background: '#F6F6F2' }}>
       {/* Hero content */}
-      <div className="flex-1 flex items-center max-w-7xl mx-auto w-full px-6 pt-24 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
-          {/* Left: Text */}
-          <div className="space-y-7">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold px-3 py-1.5 rounded-full">
-              <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
-              AI-Powered Career Intelligence
+      <div className="flex-1 flex items-center max-w-7xl mx-auto w-full px-6 lg:px-8 pt-16 pb-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-14 items-center w-full">
+
+          {/* Left: Text & CTAs */}
+          <div className="space-y-6">
+            {/* Audience Pill */}
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-[rgba(224,102,42,0.25)] bg-[#FDF0E7] text-[#B4501A]">
+              <span className="w-2 h-2 rounded-full animate-pulse bg-[#E0662A]" />
+              For data scientists &amp; analysts
             </div>
 
-            {/* Animated headline */}
-            <h1 className="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight">
+            {/* Headline */}
+            <h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight"
+              style={{ color: NAVY, letterSpacing: '-0.035em' }}
+            >
               {displayText}
-              <span className="animate-blink text-blue-600 ml-0.5">|</span>
+              <span className="animate-blink ml-0.5" style={{ color: ORANGE }}>|</span>
             </h1>
 
-            {/* Subheading */}
-            <p className="text-lg text-gray-500 leading-relaxed max-w-xl">
-              An AI-driven platform to test your technical skills, analyze your blind spots, and generate a comprehensive evaluation report for your career growth.
+            {/* Supporting description */}
+            <p className="text-base sm:text-lg leading-relaxed max-w-xl" style={{ color: MUTED }}>
+              An AI-driven assessment built for data scientists. Test yourself on the 7 skills data science interviews cover, find your blind spots, and get a detailed evaluation report with a personal study plan.
             </p>
 
             {/* CTA buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              {/* Primary CTA: "Start Free Assessment →" with arrow AFTER text */}
               <button
                 id="start-assessment-btn"
+                type="button"
                 onClick={onStartAssessment}
-                className="
-                  inline-flex items-center gap-2 px-7 py-3.5 rounded-xl
-                  bg-blue-600 text-white font-semibold text-base
-                  shadow-lg shadow-blue-200
-                  transition-all duration-300
-                  hover:scale-105 hover:bg-blue-700
-                  hover:shadow-[0_0_20px_rgba(59,130,246,0.55)]
-                  active:scale-95
-                "
+                className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-xl text-white font-semibold text-base transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                style={{
+                  background: ORANGE,
+                  boxShadow: '0 10px 28px rgba(224,102,42,0.28)',
+                  '--tw-ring-color': ORANGE,
+                }}
+                onMouseEnter={e => e.currentTarget.style.background = '#CC5720'}
+                onMouseLeave={e => e.currentTarget.style.background = ORANGE}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                  <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" />
+                <span>Start Free Assessment</span>
+                <svg
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Start Data Science Expert Assessment
               </button>
 
-              <a
-                href="#features"
-                onClick={(e) => {
-                  e.preventDefault()
-                  document.querySelector('#features')?.scrollIntoView({ behavior: 'smooth' })
-                }}
-                className="
-                  inline-flex items-center gap-1.5 px-5 py-3.5 text-base font-medium text-gray-600
-                  border border-gray-200 rounded-xl
-                  transition-all duration-200
-                  hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50
-                "
+              <button
+                type="button"
+                onClick={() => scrollTo('skills')}
+                className="inline-flex items-center gap-1.5 px-6 py-4 text-base font-semibold border rounded-xl transition-all duration-200 hover:shadow-sm focus:outline-none"
+                style={{ color: NAVY, borderColor: '#E2E2DA', background: '#FFFFFF' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#CFCFC6' }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#E2E2DA' }}
               >
-                Learn More
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+                See Skills Covered
+              </button>
             </div>
 
+            {/* CTA note */}
+            <p className="text-xs sm:text-sm font-medium" style={{ color: DIM }}>
+              Free · 35 questions · About 30 minutes · Report sent to your inbox
+            </p>
+
             {/* Social proof stats */}
-            <div className="flex items-center gap-8 pt-4 border-t border-gray-100">
+            <div
+              className="flex items-center gap-8 sm:gap-12 pt-6 flex-wrap"
+              style={{ borderTop: `1px solid ${LINE}` }}
+            >
               {[
                 { value: '5K+', label: 'Assessments Taken' },
                 { value: '98%', label: 'Accuracy Rate' },
-                { value: '35', label: 'Questions Generated' },
+                { value: '35',  label: 'Questions Generated' },
               ].map(stat => (
                 <div key={stat.label}>
-                  <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
-                  <div className="text-xs text-gray-400 font-medium mt-0.5">{stat.label}</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight" style={{ color: NAVY }}>
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-sm mt-0.5" style={{ color: DIM }}>
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right: Decorative visual */}
+          {/* Right: Frosted-Glass Assessment Preview Card */}
           <div className="relative hidden lg:flex items-center justify-center">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-72 h-72 rounded-full bg-blue-50 opacity-60" />
-              <div className="absolute w-56 h-56 rounded-full bg-blue-100 opacity-40" />
-            </div>
-
-            <div className="relative z-10 space-y-4">
-              {/* Assessment card */}
-              <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 w-80">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-sm font-semibold text-gray-700">Data Science Expert Assessment</span>
-                  <span className="bg-green-100 text-green-600 text-xs font-semibold px-2 py-0.5 rounded-full">AI Generated</span>
+            <div className="relative z-10 w-full max-w-[390px]">
+              {/*
+                Genuine iOS Control Centre-inspired Milky Frosted Glass Card:
+                - Multi-layer specular light reflection gradient (light hitting the glass)
+                - Translucent milky body (allowing #F6F6F2 to show through with realistic dispersion)
+                - backdrop-filter blur(22px) saturate(135%)
+                - Inset specular highlights along top & left chamfer bevel edges
+                - Delicate subsurface inner white glow
+                - Subtle hairline perimeter definition against the warm off-white canvas
+                - Balanced, ambient navy-tinted soft depth shadow
+              */}
+              <div
+                className="hero-glass-card transition-all duration-300 hover:-translate-y-1.5 cursor-default"
+                style={{
+                  borderRadius: '22px',
+                  padding: '28px',
+                  background: [
+                    'linear-gradient(135deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0) 50%)',
+                    'linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 255, 255, 0.45) 100%)',
+                  ].join(', '),
+                  backdropFilter: 'blur(22px) saturate(135%)',
+                  WebkitBackdropFilter: 'blur(22px) saturate(135%)',
+                  border: '1px solid rgba(255, 255, 255, 0.82)',
+                  boxShadow: [
+                    '0 20px 48px -12px rgba(37, 56, 96, 0.12)',
+                    '0 4px 14px -2px rgba(37, 56, 96, 0.04)',
+                    '0 0 0 1px rgba(37, 56, 96, 0.05)',
+                    'inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98)',
+                    'inset 1px 0 1px 0 rgba(255, 255, 255, 0.75)',
+                    'inset 0 0 20px 0 rgba(255, 255, 255, 0.25)',
+                    'inset 0 -1px 1px 0 rgba(37, 56, 96, 0.03)',
+                  ].join(', '),
+                }}
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-sm sm:text-base font-bold" style={{ color: NAVY }}>
+                    Data Science Expert Assessment
+                  </span>
+                  <span
+                    className="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0"
+                    style={{ color: '#2F8A57', background: '#E6F4EC' }}
+                  >
+                    AI Generated
+                  </span>
                 </div>
-                <div className="space-y-2.5">
-                  {['SQL', 'Python', 'Pandas', 'Data Visualization', 'Applied Statistics', 'Machine Learning', 'A/B Testing'].map((topic, i) => (
-                    <div key={topic} className="flex items-center gap-3">
-                      <div className={`w-2 h-2 rounded-full ${i < 2 ? 'bg-blue-500' : 'bg-gray-200'}`} />
-                      <span className="text-sm text-gray-500">{topic}</span>
-                      {i < 2 && <span className="ml-auto text-xs text-blue-500 font-medium">✓</span>}
-                    </div>
+
+                {/* 7 Domain Topics with Checkmarks */}
+                <ul className="space-y-3 mb-6">
+                  {TOPICS.map((topic, i) => (
+                    <li key={topic} className="flex items-center gap-3">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                        style={{ background: i < 2 ? ORANGE : '#E2E2DA' }}
+                      />
+                      <span
+                        className="text-sm"
+                        style={{
+                          color: i < 2 ? NAVY : MUTED,
+                          fontWeight: i < 2 ? '600' : '400',
+                        }}
+                      >
+                        {topic}
+                      </span>
+                      {i < 2 && (
+                        <span className="ml-auto text-xs font-bold" style={{ color: ORANGE }}>✓</span>
+                      )}
+                    </li>
                   ))}
-                </div>
-                <div className="mt-4">
-                  <div className="flex justify-between text-xs text-gray-400 mb-1">
-                    <span>Progress</span>
-                    <span>2 / 7 sections</span>
-                  </div>
-                  <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                    <div className="h-full w-1/3 bg-blue-600 rounded-full" />
-                  </div>
-                </div>
-              </div>
+                </ul>
 
-              {/* Report card */}
-              <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-xl p-5 w-72 ml-auto border border-gray-700">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-6 h-6 rounded-md bg-blue-600 flex items-center justify-center">
-                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                      <path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0120 9.414V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                {/* Progress bar */}
+                <div>
+                  <div className="flex justify-between text-xs mb-2" style={{ color: DIM }}>
+                    <span className="font-medium">Progress</span>
+                    <span className="font-bold" style={{ color: NAVY }}>2 / 7 sections</span>
                   </div>
-                  <span className="text-white text-sm font-semibold">AI Evaluation Report</span>
-                </div>
-                <div className="text-gray-400 text-xs leading-relaxed">
-                  Strong SQL fundamentals. Growth opportunity identified in window functions and advanced aggregations...
-                </div>
-                <div className="mt-3 flex items-center gap-2">
-                  <div className="flex-1 h-1 bg-gray-700 rounded-full overflow-hidden">
-                    <div className="h-full w-4/5 bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" />
+                  <div className="h-2 rounded-full overflow-hidden" style={{ background: '#E9E8E1' }}>
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: '28.6%',
+                        background: 'linear-gradient(90deg, #EBC042 0%, #E38A35 55%, #D2582A 100%)',
+                      }}
+                    />
                   </div>
-                  <span className="text-blue-400 text-xs font-bold">80%</span>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="flex justify-center pb-8 animate-bounce">
-        <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-          <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+      {/* Downward scroll cue */}
+      <div className="flex justify-center pb-6">
+        <button
+          type="button"
+          onClick={() => scrollTo('skills')}
+          className="p-2 text-[#9AA0AC] hover:text-[#253860] transition-colors duration-200 animate-bounce focus:outline-none"
+          aria-label="Scroll to skills covered"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </section>
   )

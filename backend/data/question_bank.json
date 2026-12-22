@@ -184,7 +184,7 @@
         {
           "id": "sql_moderate_q4",
           "difficulty": "Moderate",
-          "text": "You are analyzing customer spending habits. You have a table `CustomerPurchases` with columns `customer_id`, `purchase_date`, and `purchase_amount`. You want to categorize customers into 'High Spender' (total purchases > $1000), 'Medium Spender' (total purchases between $501 and $1000), and 'Low Spender' (total purchases $\\le$ $500$).\n\nWhich of the following SQL queries correctly assigns these categories?\n\n```sql\nSELECT\n    cp.customer_id,\n    SUM(cp.purchase_amount) AS total_spending,\n    CASE\n        WHEN SUM(cp.purchase_amount) > 1000 THEN 'High Spender'\n        WHEN SUM(cp.purchase_amount) BETWEEN 501 AND 1000 THEN 'Medium Spender'\n        ELSE 'Low Spender'\n    END AS spending_category\nFROM\n    CustomerPurchases AS cp\nGROUP BY\n    cp.customer_id\nORDER BY\n    total_spending DESC;\n```",
+          "text": "You are analyzing customer spending habits. You have a table `CustomerPurchases` with columns `customer_id`, `purchase_date`, and `purchase_amount`. You want to categorize customers into 'High Spender' (total purchases greater than 1000), 'Medium Spender' (total purchases between 501 and 1000), and 'Low Spender' (total purchases less than or equal to 500).\n\nWhich of the following SQL queries correctly assigns these categories?\n\n```sql\nSELECT\n    cp.customer_id,\n    SUM(cp.purchase_amount) AS total_spending,\n    CASE\n        WHEN SUM(cp.purchase_amount) > 1000 THEN 'High Spender'\n        WHEN SUM(cp.purchase_amount) BETWEEN 501 AND 1000 THEN 'Medium Spender'\n        ELSE 'Low Spender'\n    END AS spending_category\nFROM\n    CustomerPurchases AS cp\nGROUP BY\n    cp.customer_id\nORDER BY\n    total_spending DESC;\n```",
           "options": [
             "The query will return an error because `SUM(cp.purchase_amount)` cannot be used directly in a `CASE` statement.",
             "The query will correctly categorize customers based on their total spending into 'High Spender', 'Medium Spender', and 'Low Spender'.",
@@ -1580,7 +1580,7 @@
         {
           "id": "machine_learning_easy_q4",
           "difficulty": "Easy",
-          "text": "Consider a dataset where one feature, `income`, ranges from $10,000 to $1,000,000, while another feature, `age`, ranges from 18 to 90. For which of the following machine learning algorithms is it generally most important to perform feature scaling (e.g., standardization or normalization) before training?",
+          "text": "Consider a dataset where one feature, `income`, ranges from 10,000 to 1,000,000, while another feature, `age`, ranges from 18 to 90. For which of the following machine learning algorithms is it generally most important to perform feature scaling (e.g., standardization or normalization) before training?",
           "options": [
             "A) Decision Tree",
             "B) Random Forest",
