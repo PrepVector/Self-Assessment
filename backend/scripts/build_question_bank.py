@@ -4,6 +4,18 @@ build_question_bank.py
 Pre-generates a structured JSON question pool for all 7 Data Science Expert
 sections across 3 difficulty levels using the Gemini API with Groq as an
 ultimate backup.
+
+OPERATIONAL WORKFLOW (Incremental Generation):
+Because AI generation is rate-limited and time-consuming, this script is
+designed to generate one section at a time, safely merging it into the
+existing JSON without wiping other domains.
+
+How to run:
+1. In the 'SECTIONS' list below, UNCOMMENT the specific domain(s) you want to generate.
+2. Ensure those domains are REMOVED from the 'LOCKED_SECTIONS' safety set.
+3. Run the script from the backend directory: python scripts/build_question_bank.py
+4. Once a section is successfully generated and validated, comment it out in 'SECTIONS'
+   and add it to 'LOCKED_SECTIONS' to protect it from accidental overwrites.
 """
 
 import os
